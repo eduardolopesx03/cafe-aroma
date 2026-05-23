@@ -1,0 +1,554 @@
+/* CSS do site. fiz mobile-first: o padrao atende celular e as media queries
+   no fim ajustam pra tablet/desktop. as variaveis abaixo guardam as cores. */
+
+:root {
+  /* Paleta (tons de cafe) */
+  --primaria: #b07a4a;         /* caramelo - botoes/destaques */
+  --primaria-escura: #8f5e34;
+  --espresso: #2b1d14;         /* secoes escuras / titulos */
+  --marrom: #6f4e37;
+  --dourado: #c89b6a;
+  --creme: #f7f1ea;            /* fundo geral */
+  --creme-2: #efe3d5;
+  --superficie: #ffffff;
+  --texto: #2e2419;
+  --texto-suave: #75695b;
+  --borda: #e7ddd0;
+  --sucesso: #2e7d32;
+  --erro: #c0392b;
+  --info: #2c6e9b;
+  --aviso: #c98a16;
+  --raio: 16px;
+  --sombra: 0 12px 30px rgba(43, 29, 20, 0.12);
+  --sombra-suave: 0 4px 14px rgba(43, 29, 20, 0.08);
+  --transicao: 0.28s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color: var(--creme);
+  color: var(--texto);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--espresso);
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* Acessibilidade: foco visivel para navegacao por teclado */
+:focus-visible {
+  outline: 3px solid var(--primaria);
+  outline-offset: 2px;
+}
+
+/* ---------- ESTRUTURA ---------- */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.conteudo { flex: 1; width: 100%; }
+
+/* container central reutilizado pelas secoes */
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* botoes reutilizaveis */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform var(--transicao), background var(--transicao), box-shadow var(--transicao);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primario { background: var(--primaria); color: #fff; box-shadow: var(--sombra-suave); }
+.btn-primario:hover { background: var(--primaria-escura); }
+.btn-claro { background: #fff; color: var(--espresso); }
+.btn-contorno { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, 0.8); }
+.btn-contorno:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* etiqueta pequena acima dos titulos */
+.eyebrow {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primaria);
+  margin-bottom: 0.6rem;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.navbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.navbar-logo {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--espresso);
+}
+.navbar-links { display: flex; list-style: none; gap: 0.25rem; flex-wrap: wrap; }
+.navbar-links a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--texto-suave);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background var(--transicao), color var(--transicao);
+}
+.navbar-links a:hover { background: var(--creme-2); color: var(--espresso); }
+.navbar-links a.ativo { background: var(--primaria); color: #fff; }
+.navbar-cart { position: relative; font-size: 1.35rem; cursor: default; }
+.cart-badge {
+  position: absolute;
+  top: -8px; right: -10px;
+  background: var(--erro);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 18px; height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ============================================================
+   HERO (pagina inicial)
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  /* overlay escuro sobre a foto para dar contraste ao texto */
+  background: linear-gradient(rgba(30, 20, 14, 0.55), rgba(30, 20, 14, 0.68)),
+              url("/img/hero.jpg") center/cover no-repeat;
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.hero p {
+  max-width: 620px;
+  margin: 0 auto 1.8rem;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.92);
+}
+.hero .eyebrow { color: var(--dourado); }
+.hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ============================================================
+   SECOES GENERICAS
+   ============================================================ */
+.secao { padding: 4.5rem 0; }
+.secao-clara { background: var(--creme); }
+.secao-branca { background: var(--superficie); }
+.secao-escura { background: var(--espresso); color: var(--creme); }
+.secao-escura h1, .secao-escura h2, .secao-escura h3 { color: #fff; }
+
+.secao-cabecalho { text-align: center; max-width: 640px; margin: 0 auto 2.8rem; }
+.secao-titulo { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 0.6rem; }
+.secao-descricao { color: var(--texto-suave); font-size: 1.02rem; }
+.secao-escura .secao-descricao { color: rgba(255, 255, 255, 0.75); }
+
+/* layout em duas colunas (texto + imagem), empilha no mobile */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.split-img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+.split-conteudo h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 0.5rem; }
+
+/* ============================================================
+   FEATURES (diferenciais)
+   ============================================================ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.feature {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+.feature:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+.feature-icone {
+  width: 60px; height: 60px;
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem;
+  background: var(--creme-2);
+  border-radius: 50%;
+}
+.feature h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.feature p { color: var(--texto-suave); font-size: 0.92rem; }
+
+/* ============================================================
+   CARTAO GENERICO (paginas internas)
+   ============================================================ */
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-suave);
+  padding: 1.75rem;
+}
+
+/* cabecalho das paginas internas (banner) */
+.page-header {
+  background: linear-gradient(rgba(43, 29, 20, 0.72), rgba(43, 29, 20, 0.78)),
+              url("/img/beans.jpg") center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 3.5rem 1.25rem;
+}
+.page-header h1 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.page-header p { color: rgba(255, 255, 255, 0.85); max-width: 560px; margin: 0.5rem auto 0; }
+
+.pagina { padding: 3rem 0; }
+
+/* ============================================================
+   1. ACORDEAO
+   ============================================================ */
+.acordeao {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--superficie);
+}
+.acordeao-item + .acordeao-item { border-top: 1px solid var(--borda); }
+.acordeao-cabecalho {
+  width: 100%;
+  text-align: left;
+  background: var(--superficie);
+  border: none;
+  padding: 1.2rem 1.4rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--texto);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  transition: background var(--transicao);
+}
+.acordeao-cabecalho:hover { background: var(--creme); }
+.acordeao-icone { transition: transform var(--transicao); flex-shrink: 0; color: var(--primaria); }
+.acordeao-icone.aberto { transform: rotate(180deg); }
+/* transicao suave de altura (0fr -> 1fr) */
+.acordeao-corpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--transicao); }
+.acordeao-corpo.aberto { grid-template-rows: 1fr; }
+.acordeao-corpo-interno { overflow: hidden; }
+.acordeao-corpo p { padding: 0 1.4rem 1.2rem; color: var(--texto-suave); }
+
+/* ============================================================
+   2. PAGINACAO
+   ============================================================ */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.paginacao button {
+  min-width: 42px; height: 42px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all var(--transicao);
+}
+.paginacao button:hover:not(:disabled) { border-color: var(--primaria); color: var(--primaria); }
+.paginacao button.ativo { background: var(--primaria); border-color: var(--primaria); color: #fff; }
+.paginacao button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ============================================================
+   3. BARRA DE PROGRESSO
+   ============================================================ */
+.barra-progresso-bloco { margin-bottom: 1.25rem; }
+.barra-progresso-rotulo {
+  display: flex; justify-content: space-between;
+  margin-bottom: 0.4rem; font-size: 0.92rem; font-weight: 500;
+}
+.barra-progresso-trilha {
+  height: 14px;
+  background: var(--creme-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.barra-progresso-preenchimento {
+  height: 100%;
+  background: linear-gradient(90deg, var(--marrom), var(--dourado));
+  border-radius: 999px;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   4. ABAS
+   ============================================================ */
+.abas-cabecalho { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--borda); flex-wrap: wrap; }
+.abas-botao {
+  background: none; border: none;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.98rem; font-weight: 500;
+  font-family: inherit;
+  color: var(--texto-suave);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+.abas-botao:hover { color: var(--texto); }
+.abas-botao.ativo { color: var(--primaria); border-bottom-color: var(--primaria); }
+.abas-painel { padding: 1.3rem 0.25rem; color: var(--texto-suave); min-height: 90px; }
+
+/* ============================================================
+   5. MENU SUSPENSO (DROPDOWN)
+   ============================================================ */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-gatilho {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  min-width: 210px;
+  justify-content: space-between;
+  color: var(--texto);
+}
+.dropdown-gatilho:hover { border-color: var(--primaria); }
+.dropdown-seta { transition: transform var(--transicao); color: var(--primaria); }
+.dropdown-seta.aberto { transform: rotate(180deg); }
+.dropdown-lista {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  list-style: none; padding: 0.35rem; z-index: 20;
+}
+.dropdown-lista li button {
+  width: 100%; text-align: left;
+  background: none; border: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px; font-size: 0.92rem;
+  color: var(--texto);
+}
+.dropdown-lista li button:hover { background: var(--creme); }
+
+/* ============================================================
+   6. NOTIFICACAO TOAST
+   ============================================================ */
+.toast-container {
+  position: fixed; bottom: 1.25rem; right: 1.25rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  z-index: 999; max-width: 340px;
+}
+.toast {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  background: var(--superficie);
+  border-left: 5px solid var(--info);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  padding: 0.85rem 1rem;
+  animation: toast-entra 0.3s ease;
+}
+@keyframes toast-entra {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.toast.sucesso { border-left-color: var(--sucesso); }
+.toast.erro { border-left-color: var(--erro); }
+.toast.info { border-left-color: var(--info); }
+.toast.aviso { border-left-color: var(--aviso); }
+.toast-icone { font-size: 1.2rem; line-height: 1.4; }
+.toast-conteudo { flex: 1; }
+.toast-titulo { font-weight: 600; font-size: 0.92rem; }
+.toast-mensagem { font-size: 0.85rem; color: var(--texto-suave); }
+.toast-fechar { background: none; border: none; font-size: 1.1rem; color: var(--texto-suave); line-height: 1; }
+
+/* ============================================================
+   LOJA (catalogo)
+   ============================================================ */
+.loja-filtros { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.loja-campo label { display: block; margin-bottom: 0.4rem; font-weight: 500; font-size: 0.9rem; }
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.produto {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+.produto:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+.produto-img { width: 100%; height: 170px; object-fit: cover; }
+.produto-info { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
+.produto-cat {
+  align-self: flex-start;
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--primaria); font-weight: 600; margin-bottom: 0.4rem;
+}
+.produto h4 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+.produto-desc { font-size: 0.82rem; color: var(--texto-suave); margin-bottom: 0.7rem; }
+.produto-preco { font-family: "Playfair Display", serif; font-size: 1.25rem; font-weight: 700; color: var(--espresso); margin-bottom: 0.9rem; }
+.produto-add {
+  margin-top: auto;
+  width: 100%;
+  background: var(--espresso); color: #fff;
+  border: none; border-radius: 10px;
+  padding: 0.6rem; font-size: 0.9rem; font-weight: 500;
+  transition: background var(--transicao);
+}
+.produto-add:hover { background: var(--primaria); }
+
+/* ============================================================
+   CTA (faixa de chamada para acao)
+   ============================================================ */
+.cta-band {
+  background: linear-gradient(rgba(43, 29, 20, 0.82), rgba(43, 29, 20, 0.82)),
+              url("/img/beansbag.jpg") center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  border-radius: var(--raio);
+  padding: 3.5rem 1.5rem;
+}
+.cta-band h2 { color: #fff; font-size: clamp(1.6rem, 4vw, 2.3rem); margin-bottom: 0.6rem; }
+.cta-band p { color: rgba(255, 255, 255, 0.85); max-width: 520px; margin: 0 auto 1.6rem; }
+
+/* ============================================================
+   CONTATO
+   ============================================================ */
+.contato-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.contato-info-item { display: flex; gap: 0.8rem; margin-bottom: 1.3rem; }
+.contato-info-item .icone {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--creme-2); border-radius: 12px; font-size: 1.2rem;
+}
+.contato-info-item strong { display: block; }
+.contato-info-item span { color: var(--texto-suave); font-size: 0.92rem; }
+
+.form-contato { display: flex; flex-direction: column; gap: 1rem; }
+.form-campo label { display: block; margin-bottom: 0.4rem; font-weight: 500; font-size: 0.9rem; }
+.form-campo input,
+.form-campo textarea {
+  width: 100%; font-family: inherit; font-size: 0.95rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--creme);
+  resize: vertical;
+}
+.form-campo input:focus,
+.form-campo textarea:focus { border-color: var(--primaria); background: #fff; }
+
+/* ============================================================
+   RODAPE
+   ============================================================ */
+.rodape { background: var(--espresso); color: rgba(255, 255, 255, 0.78); padding: 3rem 0 1.5rem; }
+.rodape-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.rodape h4 { color: #fff; margin-bottom: 0.8rem; font-size: 1.05rem; }
+.rodape-logo { font-family: "Playfair Display", serif; font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 0.6rem; }
+.rodape ul { list-style: none; }
+.rodape li { margin-bottom: 0.45rem; font-size: 0.92rem; }
+.rodape a:hover { color: var(--dourado); }
+.rodape-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 1.3rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ============================================================
+   RESPONSIVIDADE (tablet e desktop)
+   ============================================================ */
+
+/* Tablet+ : layouts em duas colunas */
+@media (min-width: 768px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .split.invertido .split-img { order: 2; }
+  .contato-grid { grid-template-columns: 0.9fr 1.1fr; }
+}
+
+/* Mobile pequeno: empilha navbar e toast ocupa largura total */
+@media (max-width: 520px) {
+  .navbar-inner { justify-content: center; }
+  .navbar-links { width: 100%; justify-content: center; }
+  .secao { padding: 3rem 0; }
+  .toast-container { left: 1rem; right: 1rem; max-width: none; }
+  .dropdown, .dropdown-gatilho { width: 100%; }
+  .hero { min-height: 70vh; }
+}

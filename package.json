@@ -1,0 +1,21 @@
+{
+  "name": "atividade-react-2026",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aplicacao React responsiva com 6 componentes visuais (Acordeao, Paginacao, Barra de Progresso, Abas, Menu Suspenso e Toast).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}
